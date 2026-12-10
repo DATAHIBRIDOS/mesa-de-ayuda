@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de ayuda TI · Híbridos TI</title>
+<meta name="description" content="Formulario de solicitudes de soporte técnico del área de Infraestructura de Híbridos TI. Cada solicitud llega al correo del ingeniero a cargo con un número de caso y un enlace para responder por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma y precisión, como una orden de servicio bien impresa.
+   IDEA: la orden de trabajo de un taller técnico, con número de caso y sello.
+   PICTURE: el propio formulario en una columna, con la orden que se va armando al lado.
+   COLOUR y TYPE: aluminio #e9eaec, negro, un acento naranja #ff4f00; noche #141517. Geist.
+   LAYOUT: título discreto, formulario arriba, resumen de la orden a la derecha en pantallas anchas. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5b6068,#9aa0a8);--line:light-dark(#d3d5d9,#2e3136);--acc:#ff4f00;--ok:light-dark(#0f7a3d,#4cc27e);--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:14px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex:none}
+.top b{font-weight:600}.top span{color:var(--mute);font-size:14px}
+.top .grow{flex:1}
+.top a{color:var(--ink);font-size:14px}
+</style>
+<header class="top">
+  <div class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2v5M10 13v5M2 10h5M13 10h5" stroke="#ff4f00" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="10" r="2.2" fill="#fff"/></svg></div>
+  <div><b>Híbridos TI</b><br><span>Infraestructura · Mesa de ayuda</span></div>
+  <div class="grow"></div>
+  <a href="mailto:infraestructura@hibridosti.com">infraestructura@hibridosti.com</a>
+</header>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 64px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,48px);align-items:start}
+.intro{grid-column:1/-1}
+.intro h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.02em}
+.intro p{color:var(--mute);max-width:62ch;margin:12px 0 0}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+  <div class="intro">
+    <h1>Solicitar soporte técnico</h1>
+    <p>Cuéntanos qué pasa con tu equipo, programa o conexión. Tu solicitud llega al ingeniero de Infraestructura con un número de caso, y te escribirá por WhatsApp para ayudarte.</p>
+  </div>
+
+<style>
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font-weight:600;font-size:18px;margin-bottom:14px;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+label{font-size:14px;font-weight:500}
+label i{color:var(--acc);font-style:normal}
+.hint{font-size:13px;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:150px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.pri input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:13px;min-height:0}
+.pri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.pri{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pri label{position:relative;cursor:pointer}
+.pri input{position:absolute;opacity:0;inset:0;min-height:0}
+.pri span{display:block;border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-height:64px;background:var(--bg)}
+.pri b{display:block;font-weight:600}
+.pri small{color:var(--mute);font-size:13px;font-weight:400}
+.pri input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pri input:checked+span b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:2px}
+.hp{display:none}
+.act{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;min-height:48px;padding:0 22px;cursor:pointer}
+.send{background:var(--ink);color:var(--bg)}
+.send:hover{background:var(--acc);color:#fff}
+.send[disabled]{opacity:.6;cursor:wait}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.msg{font-size:14px}
+.msg.e{color:var(--err)}
+</style>
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>Tus datos</legend>
+      <div class="row">
+        <div class="f"><label for="nombre">Nombre completo <i>*</i></label><input id="nombre" name="nombre" autocomplete="name" required><div class="err" id="e-nombre"></div></div>
+        <div class="f"><label for="correo">Correo <i>*</i></label><input id="correo" name="correo" type="email" autocomplete="email" required><div class="err" id="e-correo"></div></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="area">Área <i>*</i></label><input id="area" name="area" placeholder="Ej.: Contabilidad" required><div class="err" id="e-area"></div></div>
+        <div class="f"><label for="ubicacion">Ubicación <i>*</i></label><input id="ubicacion" name="ubicacion" placeholder="Sede, piso u oficina" required><div class="err" id="e-ubicacion"></div></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="whatsapp">Celular con WhatsApp <i>*</i></label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 300 123 4567" required><div class="hint">Por aquí te contactará el ingeniero. Si tu número no es de Colombia, escríbelo con el indicativo del país.</div><div class="err" id="e-whatsapp"></div></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="telefono">Extensión</label><input id="telefono" name="telefono" type="tel" inputmode="numeric"></div>
+        <div class="f"><label for="equipo">Equipo (nombre o placa)</label><input id="equipo" name="equipo" placeholder="Ej.: HTI-INFRA01"><div class="hint">El nombre aparece en Configuración › Sistema › Información.</div></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>La solicitud</legend>
+      <div class="f"><label for="categoria">Categoría <i>*</i></label>
+        <select id="categoria" name="categoria" required>
+          <option value="">Selecciona una categoría</option>
+          <option>Equipo o hardware</option>
+          <option>Programas o software</option>
+          <option>Red e internet</option>
+          <option>Impresoras y escáneres</option>
+          <option>Correo, cuentas y contraseñas</option>
+          <option>VPN y acceso remoto</option>
+          <option>Telefonía IP</option>
+          <option>Cámaras y videovigilancia</option>
+          <option>Instalación o equipo nuevo</option>
+          <option>Otro</option>
+        </select><div class="err" id="e-categoria"></div></div>
+      <div class="f"><span style="font-size:14px;font-weight:500">Prioridad <i style="color:var(--acc);font-style:normal">*</i></span>
+        <div class="pri" role="radiogroup" aria-label="Prioridad">
+          <label><input type="radio" name="prioridad" value="Baja"><span><b>Baja</b><small>Puedo seguir trabajando</small></span></label>
+          <label><input type="radio" name="prioridad" value="Media" checked><span><b>Media</b><small>Me retrasa el trabajo</small></span></label>
+          <label><input type="radio" name="prioridad" value="Alta"><span><b>Alta</b><small>No puedo trabajar</small></span></label>
+          <label><input type="radio" name="prioridad" value="Crítica"><span><b>Crítica</b><small>Afecta a varias personas</small></span></label>
+        </div></div>
+      <div class="f"><label for="asunto">Asunto <i>*</i></label><input id="asunto" name="asunto" maxlength="120" placeholder="Ej.: La impresora del segundo piso no imprime" required><div class="err" id="e-asunto"></div></div>
+      <div class="f"><label for="descripcion">Descripción del problema <i>*</i></label><textarea id="descripcion" name="descripcion" placeholder="Qué pasa, desde cuándo, qué mensaje de error aparece y qué ya intentaste." required></textarea><div class="err" id="e-descripcion"></div></div>
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+    </fieldset>
+
+    <div class="act">
+      <button class="send" id="send" type="submit">Enviar solicitud</button>
+      <span class="msg" id="msg" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+<style>
+aside{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:900px){aside{position:static}}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ticket .hd{padding:16px 18px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ticket .hd small{color:var(--mute);font-size:13px}
+.ticket .no{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ticket dl{margin:0;padding:14px 18px;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;font-size:14px}
+.ticket dt{color:var(--mute)}.ticket dd{margin:0;overflow-wrap:anywhere}
+.tips{font-size:14px;color:var(--mute);padding:0 4px}
+.tips h3{font-size:15px;color:var(--ink);margin-bottom:6px}
+.tips ul{margin:0;padding-left:18px}
+</style>
+  <aside>
+    <div class="ticket" aria-label="Resumen de la orden">
+      <div class="hd"><div><small>Orden de servicio</small><div class="no" id="t-no">—</div></div><small id="t-fecha"></small></div>
+      <dl id="t-dl"></dl>
+    </div>
+    <div class="tips">
+      <h3>Antes de enviar</h3>
+      <ul>
+        <li>Reinicia el equipo si aún no lo has hecho.</li>
+        <li>Anota el mensaje de error exacto.</li>
+        <li>Si es urgente, llama también a la extensión de Infraestructura.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<style>
+.done{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;z-index:5}
+.done.on{display:grid}
+.done .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;max-width:440px;width:100%;text-align:center;animation:pop .25s ease-out}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.seal{width:64px;height:64px;border-radius:50%;border:2px solid var(--ok);display:grid;place-items:center;margin:0 auto 16px;color:var(--ok)}
+.done h2{font-size:28px}.done p{color:var(--mute)}
+.done .no{font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 32px}
+</style>
+<div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="d-t">
+  <div class="card">
+    <div class="seal" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 id="d-t">Solicitud enviada</h2>
+    <p>Tu número de caso es</p>
+    <div class="no" id="d-no"></div>
+    <p>El ingeniero de Infraestructura recibió tu solicitud y te escribirá por WhatsApp al <span id="d-mail"></span>.</p>
+    <button class="ghost" id="again" type="button">Hacer otra solicitud</button>
+  </div>
+</div>
+<footer>Híbridos TI · Área de Infraestructura</footer>
+
+<script>
+{
+  // Pega aquí la clave de acceso que Web3Forms envía a infraestructura@hibridosti.com
+  const ACCESS_KEY = "812f1672-9cab-4349-80dc-ecb301e0c49d";
+  const DESTINO = "infraestructura@hibridosti.com";
+
+  const $ = id => document.getElementById(id);
+  const f = $("f"), msg = $("msg"), send = $("send");
+  const pad = n => String(n).padStart(2, "0");
+  const keep = ["nombre","correo","area","ubicacion","whatsapp","telefono","equipo"];
+  // Deja solo dígitos; un celular colombiano de 10 dígitos recibe el indicativo 57.
+  const waNum = v => {
+    let d = v.replace(/\D/g, "");
+    if (d.startsWith("00")) d = d.slice(2);
+    if (d.length === 10 && d.startsWith("3")) d = "57" + d;
+    return d;
+  };
+  let caso = "";
+
+  const nuevoCaso = () => {
+    const d = new Date();
+    const r = Math.random().toString(36).slice(2, 5).toUpperCase();
+    return `SOP-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}-${r}`;
+  };
+  const fechaTxt = () => new Date().toLocaleString("es-CO", {dateStyle:"medium", timeStyle:"short"});
+  const val = n => (f.elements[n]?.value || "").trim();
+  const pri = () => (f.querySelector("input[name=prioridad]:checked")?.value || "");
+
+  const render = () => {
+    $("t-no").textContent = caso;
+    $("t-fecha").textContent = fechaTxt();
+    const rows = [["Solicitante",val("nombre")],["WhatsApp",val("whatsapp")],["Área",val("area")],["Ubicación",val("ubicacion")],["Equipo",val("equipo")],["Categoría",val("categoria")],["Prioridad",pri()],["Asunto",val("asunto")]];
+    const dl = $("t-dl"); dl.textContent = "";
+    for (const [k,v] of rows) {
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v || "—";
+      dl.append(dt, dd);
+    }
+  };
+
+  try { const s = JSON.parse(localStorage.getItem("mesa-ayuda-datos") || "{}"); for (const k of keep) if (s[k]) f.elements[k].value = s[k]; } catch (e) {}
+
+  caso = nuevoCaso();
+  render();
+  f.addEventListener("input", render);
+  f.addEventListener("change", render);
+
+  const reglas = {
+    nombre: v => v ? "" : "Escribe tu nombre.",
+    correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Escribe un correo válido.",
+    whatsapp: v => { const n = waNum(v); return n.length >= 11 && n.length <= 15 ? "" : "Escribe tu celular completo, con indicativo si no es de Colombia."; },
+    area: v => v ? "" : "Indica tu área.",
+    ubicacion: v => v ? "" : "Indica dónde estás.",
+    categoria: v => v ? "" : "Elige una categoría.",
+    asunto: v => v ? "" : "Escribe un asunto corto.",
+    descripcion: v => v.length >= 10 ? "" : "Describe el problema con un poco más de detalle."
+  };
+  const validar = () => {
+    let primero = null;
+    for (const [k, fn] of Object.entries(reglas)) {
+      const e = fn(val(k));
+      $("e-" + k).textContent = e;
+      f.elements[k].setAttribute("aria-invalid", e ? "true" : "false");
+      if (e && !primero) primero = f.elements[k];
+    }
+    if (primero) primero.focus();
+    return !primero;
+  };
+
+  f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    msg.className = "msg"; msg.textContent = "";
+    if (!validar()) return;
+    if (!ACCESS_KEY || ACCESS_KEY.startsWith("PEGA_")) {
+      msg.className = "msg e";
+      msg.textContent = "Falta configurar la clave de envío. Escribe a " + DESTINO + ".";
+      return;
+    }
+    const saludo = `Hola ${val("nombre")}, te escribe el área de Infraestructura de Híbridos TI sobre tu caso ${caso}: "${val("asunto")}". `;
+    const waLink = "https://wa.me/" + waNum(val("whatsapp")) + "?text=" + encodeURIComponent(saludo);
+    const cuerpo = [
+      "RESPONDER POR WHATSAPP: " + waLink,
+      "",
+      "Caso: " + caso,
+      "Fecha: " + fechaTxt(),
+      "Prioridad: " + pri(),
+      "Categoría: " + val("categoria"),
+      "",
+      "Solicitante: " + val("nombre"),
+      "Correo: " + val("correo"),
+      "WhatsApp: +" + waNum(val("whatsapp")),
+      "Extensión: " + (val("telefono") || "—"),
+      "Área: " + val("area"),
+      "Ubicación: " + val("ubicacion"),
+      "Equipo: " + (val("equipo") || "—"),
+      "",
+      "Asunto: " + val("asunto"),
+      "",
+      val("descripcion")
+    ].join("\n");
+
+    const data = new FormData();
+    data.append("access_key", ACCESS_KEY);
+    data.append("subject", `[${caso}] ${pri()} · ${val("categoria")} · ${val("asunto")}`);
+    data.append("from_name", "Mesa de ayuda TI");
+    data.append("replyto", val("correo"));
+    data.append("botcheck", f.elements.botcheck.checked ? "1" : "");
+    data.append("Responder por WhatsApp", waLink);
+    data.append("Caso", caso);
+    data.append("Prioridad", pri());
+    data.append("Categoría", val("categoria"));
+    data.append("Solicitante", val("nombre"));
+    data.append("WhatsApp", "+" + waNum(val("whatsapp")));
+    data.append("Correo", val("correo"));
+    data.append("Extensión", val("telefono") || "—");
+    data.append("Área", val("area"));
+    data.append("Ubicación", val("ubicacion"));
+    data.append("Equipo", val("equipo") || "—");
+    data.append("Asunto", val("asunto"));
+    data.append("Descripción", val("descripcion"));
+    data.append("message", cuerpo);
+
+    send.disabled = true; send.textContent = "Enviando…";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {method:"POST", body:data, headers:{Accept:"application/json"}});
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.success) throw new Error(j.message || j.body?.message || "No se pudo enviar.");
+      try { const s = {}; for (const k of keep) s[k] = val(k); localStorage.setItem("mesa-ayuda-datos", JSON.stringify(s)); } catch (e) {}
+      $("d-no").textContent = caso;
+      $("d-mail").textContent = "+" + waNum(val("whatsapp"));
+      $("done").classList.add("on");
+      $("again").focus();
+    } catch (e) {
+      msg.className = "msg e";
+      msg.textContent = "No se pudo enviar la solicitud. Inténtalo de nuevo o escribe a " + DESTINO + ".";
+    } finally {
+      send.disabled = false; send.textContent = "Enviar solicitud";
+    }
+  });
+
+  $("again").addEventListener("click", () => {
+    $("done").classList.remove("on");
+    for (const k of ["categoria","asunto","descripcion"]) f.elements[k].value = "";
+    f.querySelector("input[name=prioridad][value=Media]").checked = true;
+    caso = nuevoCaso();
+    render();
+    f.elements.asunto.focus();
+  });
+}
+</script>
+</body>
+</html>
