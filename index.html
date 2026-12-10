@@ -300,16 +300,16 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 32px}
     data.append("Responder por WhatsApp", waLink);
     data.append("Caso", caso);
     data.append("Prioridad", pri());
-    data.append("Categoría", val("categoria"));
+    data.append("Categoria", val("categoria"));
     data.append("Solicitante", val("nombre"));
     data.append("WhatsApp", "+" + waNum(val("whatsapp")));
     data.append("Correo", val("correo"));
-    data.append("Extensión", val("telefono") || "—");
-    data.append("Área", val("area"));
-    data.append("Ubicación", val("ubicacion"));
+    data.append("Extension", val("telefono") || "—");
+    data.append("Area", val("area"));
+    data.append("Ubicacion", val("ubicacion"));
     data.append("Equipo", val("equipo") || "—");
     data.append("Asunto", val("asunto"));
-    data.append("Descripción", val("descripcion"));
+    data.append("Descripcion", val("descripcion"));
     data.append("message", cuerpo);
 
     send.disabled = true; send.textContent = "Enviando…";
